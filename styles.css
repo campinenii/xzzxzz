@@ -1,0 +1,741 @@
+/* Council Activity Visualization - Styles */
+
+:root {
+    /* Political party colors - backgrounds */
+    --party-psd-bg: #FECACA;      /* PSD - light red */
+    --party-pnl-bg: #FEF08A;      /* PNL - light yellow */
+    --party-usr-bg: #BFDBFE;      /* USR/PLUS - light blue */
+    --party-pcc-bg: #15803d;      /* PCC - darker green */
+    --party-pmp-bg: #7C3AED;      /* PMP - purple (solid) */
+    --party-verde-bg: #BBF7D0;    /* Verde - light green */
+    --party-pol-bg: #FED7AA;      /* POL - light orange */
+    --party-aur-bg: #FDE68A;      /* AUR - light gold */
+    --party-adu-bg: #99F6E4;      /* ADU - light teal */
+    --party-ind-bg: #E5E7EB;      /* Independent - light gray */
+    --party-prorom-bg: #C4B5FD;   /* ProRomania - light violet */
+    --party-commission-bg: #F3F4F6; /* Commission - neutral */
+    --party-mayor-bg: #FDE68A;    /* Mayor - gold */
+
+    /* Political party colors - accent (for text/numbers) */
+    --party-psd: #DC2626;         /* PSD - red */
+    --party-pnl: #1D4ED8;         /* PNL - blue (changed from gold) */
+    --party-usr: #2563EB;         /* USR/PLUS - blue */
+    --party-pcc: #ffffff;         /* PCC - white (on dark green bg) */
+    --party-pmp: #ffffff;         /* PMP - white (on purple bg) */
+    --party-verde: #16A34A;       /* Verde - green */
+    --party-pol: #EA580C;         /* POL - orange */
+    --party-aur: #D97706;         /* AUR - gold */
+    --party-adu: #0D9488;         /* ADU - teal */
+    --party-ind: #6B7280;         /* Independent - gray */
+    --party-prorom: #5B21B6;      /* ProRomania - dark violet */
+    --party-commission: #9CA3AF;  /* Commission - neutral */
+    --party-mayor: #B45309;       /* Mayor - amber */
+
+    /* General colors */
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    /* Sizing */
+    --header-height: 60px;
+    --year-selector-height: 50px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    height: var(--header-height);
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.header__title {
+    font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.header__info-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.header__info-btn:hover {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+/* Year Selector with Mandate Backgrounds */
+.year-selector {
+    display: flex;
+    align-items: stretch;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    gap: 0;
+    width: 100%;
+}
+
+.year-selector__mandate {
+    display: flex;
+    flex-direction: column;
+    padding: 0.375rem 0.75rem 0.5rem;
+}
+
+.year-selector__mandate--old {
+    background: linear-gradient(90deg, rgba(229, 231, 235, 0.4) 0%, rgba(229, 231, 235, 0.7) 100%);
+    padding-left: 1rem;
+    flex: 4; /* 4 tabs: 2021, 2022, 2023, 2024 Jan-Oct */
+}
+
+.year-selector__mandate--new {
+    background: linear-gradient(90deg, rgba(254, 202, 202, 0.5) 0%, rgba(254, 202, 202, 0.2) 100%);
+    padding-right: 1rem;
+    flex: 3; /* 3 tabs: 2024 Nov-Dec, 2025, 2026 */
+}
+
+.year-selector__mandate-label {
+    font-size: 0.5625rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.year-selector__tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.year-selector__divider {
+    width: 3px;
+    background: var(--text-primary);
+    position: relative;
+    flex-shrink: 0;
+    margin: 0.25rem 0;
+}
+
+.year-selector__divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 9px;
+    height: 9px;
+    background: var(--text-primary);
+    border-radius: 50%;
+}
+
+.year-tab {
+    flex: 1;
+    padding: 0.5rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-align: center;
+    min-width: 0;
+}
+
+.year-tab:hover {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.year-tab.active {
+    background: var(--text-primary);
+    color: var(--bg-secondary);
+    border-color: var(--text-primary);
+}
+
+.year-tab--split {
+    font-size: 0.75rem;
+}
+
+/* Grid Container - Treemap */
+.grid-container {
+    position: relative;
+    margin: 1.5rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+/* Proposer Card */
+.proposer-card {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: filter 0.2s, z-index 0.2s;
+    text-align: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.proposer-card:hover {
+    filter: brightness(0.92);
+    z-index: 10;
+}
+
+.proposer-card__name {
+    font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    word-break: break-word;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.proposer-card__count {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 300;
+    margin-top: 0.125rem;
+    opacity: 0.95;
+    line-height: 1;
+}
+
+.proposer-card__breakdown {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.625rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin-top: 0.125rem;
+    letter-spacing: 0.02em;
+}
+
+.proposer-card__party {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    margin-top: 0.125rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+/* Party-based card colors */
+.proposer-card[data-party="PSD"] { background: var(--party-psd-bg); }
+.proposer-card[data-party="PSD"] .proposer-card__count { color: var(--party-psd); }
+.proposer-card[data-party="PNL"] { background: var(--party-pnl-bg); }
+.proposer-card[data-party="PNL"] .proposer-card__count { color: var(--party-pnl); }
+.proposer-card[data-party="PNL"] .proposer-card__name { color: var(--party-pnl); }
+.proposer-card[data-party="PNL"] .proposer-card__party { color: var(--party-pnl); }
+.proposer-card[data-party="USR"] { background: var(--party-usr-bg); }
+.proposer-card[data-party="USR"] .proposer-card__count { color: var(--party-usr); }
+.proposer-card[data-party="PLUS"] { background: var(--party-usr-bg); }
+.proposer-card[data-party="PLUS"] .proposer-card__count { color: var(--party-usr); }
+.proposer-card[data-party="PCC"] { background: var(--party-pcc-bg); }
+.proposer-card[data-party="PCC"] .proposer-card__count { color: var(--party-pcc); }
+.proposer-card[data-party="PCC"] .proposer-card__name { color: #ffffff; }
+.proposer-card[data-party="PCC"] .proposer-card__party { color: rgba(255,255,255,0.85); }
+.proposer-card[data-party="PCC"] .proposer-card__breakdown { color: rgba(255,255,255,0.7); }
+.proposer-card[data-party="PMP"] { background: var(--party-pmp-bg); }
+.proposer-card[data-party="PMP"] .proposer-card__count { color: var(--party-pmp); }
+.proposer-card[data-party="PMP"] .proposer-card__name { color: #ffffff; }
+.proposer-card[data-party="PMP"] .proposer-card__party { color: rgba(255,255,255,0.85); }
+.proposer-card[data-party="PMP"] .proposer-card__breakdown { color: rgba(255,255,255,0.7); }
+.proposer-card[data-party="Verde"] { background: var(--party-verde-bg); }
+.proposer-card[data-party="Verde"] .proposer-card__count { color: var(--party-verde); }
+.proposer-card[data-party="POL"] { background: var(--party-pol-bg); }
+.proposer-card[data-party="POL"] .proposer-card__count { color: var(--party-pol); }
+.proposer-card[data-party="AUR"] { background: var(--party-aur-bg); }
+.proposer-card[data-party="AUR"] .proposer-card__count { color: var(--party-aur); }
+.proposer-card[data-party="ADU"] { background: var(--party-adu-bg); }
+.proposer-card[data-party="ADU"] .proposer-card__count { color: var(--party-adu); }
+.proposer-card[data-party="Independent"] { background: var(--party-ind-bg); }
+.proposer-card[data-party="Independent"] .proposer-card__count { color: var(--party-ind); }
+.proposer-card[data-party="ProRomania"] { background: var(--party-prorom-bg); }
+.proposer-card[data-party="ProRomania"] .proposer-card__count { color: var(--party-prorom); }
+.proposer-card[data-party="Commission"] { background: var(--party-commission-bg); }
+.proposer-card[data-party="Commission"] .proposer-card__count { color: var(--party-commission); }
+.proposer-card[data-party="Mayor"] { background: var(--party-mayor-bg); }
+.proposer-card[data-party="Mayor"] .proposer-card__count { color: var(--party-mayor); }
+
+/* Inactive Members Section */
+.inactive-section {
+    margin: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+.inactive-section__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.inactive-section__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.inactive-member {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    color: var(--text-primary);
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Party colors for inactive members */
+.inactive-member[data-party="PSD"] { background: var(--party-psd-bg); }
+.inactive-member[data-party="PNL"] { background: var(--party-pnl-bg); color: var(--party-pnl); }
+.inactive-member[data-party="USR"] { background: var(--party-usr-bg); }
+.inactive-member[data-party="PLUS"] { background: var(--party-usr-bg); }
+.inactive-member[data-party="PCC"] { background: var(--party-pcc-bg); color: #fff; }
+.inactive-member[data-party="PMP"] { background: var(--party-pmp-bg); color: #fff; }
+.inactive-member[data-party="Verde"] { background: var(--party-verde-bg); }
+.inactive-member[data-party="POL"] { background: var(--party-pol-bg); }
+.inactive-member[data-party="AUR"] { background: var(--party-aur-bg); }
+.inactive-member[data-party="ADU"] { background: var(--party-adu-bg); }
+.inactive-member[data-party="Independent"] { background: var(--party-ind-bg); }
+.inactive-member[data-party="ProRomania"] { background: var(--party-prorom-bg); }
+
+.inactive-section--empty {
+    display: none;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.modal__content {
+    position: relative;
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal__content--info {
+    max-width: 550px;
+}
+
+.modal__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.modal__title {
+    flex: 1;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.modal__count {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+}
+
+.modal__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.modal__close:hover {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.modal__body {
+    padding: 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Proposal list in modal - Meeting sections */
+.meeting-section {
+    margin-bottom: 1.5rem;
+}
+
+.meeting-section:last-child {
+    margin-bottom: 0;
+}
+
+.meeting-divider {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.meeting-divider__label {
+    flex: 1;
+}
+
+.meeting-divider__count {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+}
+
+.meeting-divider__line {
+    height: 1px;
+    background: var(--border-color);
+    margin-bottom: 0.75rem;
+}
+
+.proposal-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 2px;
+    cursor: default;
+}
+
+.proposal-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.proposal-item--solo {
+    background: rgba(254, 202, 202, 0.35);
+}
+
+.proposal-item--team {
+    background: rgba(254, 240, 138, 0.45);
+}
+
+.proposal-item:hover {
+    filter: brightness(0.95);
+}
+
+/* Legend in modal */
+.modal-legend {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.5rem 0 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.modal-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.modal-legend__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.modal-legend__dot--solo {
+    background: rgba(254, 202, 202, 0.8);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+}
+
+.modal-legend__dot--team {
+    background: rgba(254, 240, 138, 0.9);
+    border: 1px solid rgba(202, 138, 4, 0.3);
+}
+
+.proposal-item__position {
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    width: 28px;
+    text-align: right;
+}
+
+.proposal-item__date {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    width: 60px;
+}
+
+.proposal-item__content {
+    flex: 1;
+    min-width: 0;
+}
+
+.proposal-item__title {
+    font-size: 0.875rem;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.proposal-item__role {
+    display: inline-block;
+    font-size: 0.6875rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    margin-right: 0.5rem;
+}
+
+.proposal-item__role--proposer {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.proposal-item__role--co-proposer {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.proposal-item__meta {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+/* Info modal content */
+.modal__body h3 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin: 1.25rem 0 0.5rem;
+}
+
+.modal__body h3:first-child {
+    margin-top: 0;
+}
+
+.modal__body p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.modal__body ul {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal__body li {
+    margin-bottom: 0.25rem;
+}
+
+/* Legend */
+.legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.legend__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.legend__color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .header {
+        padding: 0 1rem;
+    }
+
+    .header__title {
+        font-size: 1rem;
+    }
+
+    .year-selector__mandate {
+        padding: 0.25rem 0.5rem 0.375rem;
+    }
+
+    .year-selector__mandate--old {
+        padding-left: 0.5rem;
+    }
+
+    .year-selector__mandate--new {
+        padding-right: 0.5rem;
+    }
+
+    .year-selector__mandate-label {
+        font-size: 0.5rem;
+    }
+
+    .year-selector__tabs {
+        gap: 0.25rem;
+    }
+
+    .year-tab {
+        padding: 0.375rem 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .year-tab--split {
+        font-size: 0.625rem;
+    }
+
+    .year-selector__divider {
+        width: 2px;
+    }
+
+    .year-selector__divider::before {
+        width: 7px;
+        height: 7px;
+    }
+
+    .grid-container {
+        margin: 1rem;
+    }
+
+    .proposer-card {
+        padding: 0.25rem;
+    }
+
+    .proposer-card__name {
+        font-size: 0.625rem;
+    }
+
+    .proposer-card__count {
+        font-size: 1rem;
+    }
+
+    .proposer-card__breakdown {
+        display: none;
+    }
+
+    .modal__content {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .modal__header {
+        padding: 1rem;
+    }
+
+    .modal__body {
+        padding: 1rem;
+    }
+
+    .proposal-item {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+
+    .proposal-item__position {
+        width: 24px;
+        font-size: 0.75rem;
+    }
+
+    .proposal-item__date {
+        width: auto;
+    }
+}
